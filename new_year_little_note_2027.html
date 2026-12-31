@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152b">
+<title>A Little New Year Magic ✨</title>
+<style>
+:root{--ink:#f8f4ff;--muted:#c9c2dc;--pink:#ff9fca;--gold:#ffd88a;--glass:rgba(255,255,255,.09)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 15% 10%,#56345e 0,transparent 35%),radial-gradient(ellipse at 85% 85%,#263d61 0,transparent 38%),linear-gradient(135deg,#141326,#211b3c 55%,#101a2b);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20% 30%,#fff 98%,transparent),radial-gradient(1px 1px at 70% 20%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 45% 80%,#fff 98%,transparent),radial-gradient(2px 2px at 88% 55%,#fff 98%,transparent);background-size:190px 170px,230px 210px,170px 190px,260px 230px}
+main{width:min(680px,calc(100% - 32px));margin:0 auto;padding:48px 0 60px;position:relative}
+.eyebrow{text-align:center;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font:11px Arial,sans-serif}
+h1{text-align:center;font-weight:400;font-size:clamp(38px,8vw,66px);line-height:1.04;margin:18px 0 12px}
+h1 span{color:var(--pink);font-style:italic}
+.intro{text-align:center;color:var(--muted);font:15px/1.7 Arial,sans-serif;max-width:490px;margin:0 auto 30px}
+.panel{background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:25px;padding:clamp(22px,5vw,36px);backdrop-filter:blur(14px);box-shadow:0 22px 70px #08071455}
+.step{display:none}.step.active{display:block;animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+label,.question{display:block;font:13px Arial,sans-serif;color:#e8dff2;margin:0 0 10px}
+input,textarea{width:100%;border:1px solid #ffffff35;background:#17152b99;border-radius:13px;padding:15px 16px;color:white;font:16px Arial,sans-serif;outline:none;margin-bottom:20px}
+input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff9fca20}
+textarea{resize:vertical;min-height:90px}
+button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(110deg,#ff9fca,#ffd88a);color:#25172d;font:bold 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px #ff9fca30;transition:transform .2s}
+button:hover{transform:translateY(-2px)}button:focus-visible{outline:3px solid white;outline-offset:3px}
+.actions{display:flex;justify-content:flex-end;margin-top:5px}
+.small{text-align:center;color:#aaa1bd;font:11px/1.6 Arial,sans-serif;margin:20px 0 0}
+.choices{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 22px}
+.choice{border:1px solid #ffffff38;background:#ffffff0c;color:#f7efff;padding:10px 14px;font:13px Arial,sans-serif;box-shadow:none}
+.choice.selected{background:#ff9fca25;border-color:var(--pink);color:#ffd4e8}
+.message{text-align:center;padding:8px 0}
+.heart{font-size:34px;margin-bottom:8px}
+.message h2{font-size:clamp(30px,7vw,44px);font-weight:400;margin:8px 0 18px}
+.message p{font:15px/1.9 Arial,sans-serif;color:#e2dced;margin:13px auto;max-width:500px}
+.signature{font-style:italic;color:var(--gold)!important;margin-top:25px!important}
+.footer{text-align:center;color:#aaa1bd;font:11px Arial,sans-serif;margin-top:23px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">A little note, just for you ✦</div>
+  <h1>Before the year<br>turns into <span>magic.</span></h1>
+  <p class="intro">I made a tiny corner of the internet for someone who matters. Take a breath, answer a few little questions, and let this be a moment just for you.</p>
+  <section class="panel" aria-live="polite">
+    <div class="step active" id="step1">
+      <label for="name">First things first… what should I call you?</label>
+      <input id="name" maxlength="45" autocomplete="given-name" placeholder="Your lovely name">
+      <div class="actions"><button onclick="next(2)">This is me ✨</button></div>
+    </div>
+    <div class="step" id="step2">
+      <div class="question">What are you hoping to make more room for in 2027?</div>
+      <div class="choices" id="goals">
+        <button class="choice" type="button" onclick="pick(this,'goals')">Peace & happiness</button>
+        <button class="choice" type="button" onclick="pick(this,'goals')">Love & connection</button>
+        <button class="choice" type="button" onclick="pick(this,'goals')">Career & growth</button>
+        <button class="choice" type="button" onclick="pick(this,'goals')">Adventure & travel</button>
+        <button class="choice" type="button" onclick="pick(this,'goals')">Health & confidence</button>
+        <button class="choice" type="button" onclick="pick(this,'goals')">A fresh start</button>
+      </div>
+      <label for="wish">One thing you really want to happen?</label>
+      <input id="wish" maxlength="120" placeholder="Big dream or tiny wish…">
+      <div class="actions"><button onclick="next(3)">One more thing →</button></div>
+    </div>
+    <div class="step" id="step3">
+      <div class="question">What makes your heart feel most alive?</div>
+      <div class="choices" id="interests">
+        <button class="choice" type="button" onclick="pick(this,'interests')">Music</button>
+        <button class="choice" type="button" onclick="pick(this,'interests')">Books & stories</button>
+        <button class="choice" type="button" onclick="pick(this,'interests')">Food & little treats</button>
+        <button class="choice" type="button" onclick="pick(this,'interests')">Nature & the outdoors</button>
+        <button class="choice" type="button" onclick="pick(this,'interests')">Friends & family</button>
+        <button class="choice" type="button" onclick="pick(this,'interests')">Creating things</button>
+        <button class="choice" type="button" onclick="pick(this,'interests')">Exploring new places</button>
+      </div>
+      <label for="kind">What is one thing you wish people understood about you? <span style="color:#aaa1bd">(optional)</span></label>
+      <textarea id="kind" maxlength="180" placeholder="You can be honest here. No judgement."></textarea>
+      <div class="actions"><button onclick="reveal()">Open your little surprise 💌</button></div>
+    </div>
+    <div class="step" id="result">
+      <div class="message">
+        <div class="heart">💗</div>
+        <div class="eyebrow">A wish for your 2027</div>
+        <h2 id="hello">Dear you,</h2>
+        <div id="letter"></div>
+        <p class="signature">With warmth, and a little extra hope for you ✨<br><span id="sender">Someone who thinks you're special</span></p>
+        <button onclick="restart()">Read it again</button>
+      </div>
+    </div>
+  </section>
+  <p class="small">Your answers stay in this browser and are used only to shape your message. Nothing is sent or stored.</p>
+  <div class="footer">Made with a little kindness, for a new beginning · 2027</div>
+</main>
+<script>
+const selections={goals:[],interests:[]};
+function next(n){
+  if(n===2 && !document.getElementById('name').value.trim()){document.getElementById('name').focus();return}
+  show('step'+n);
+}
+function show(id){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function pick(btn,group){
+  const value=btn.textContent;
+  if(selections[group].includes(value)){selections[group]=selections[group].filter(x=>x!==value);btn.classList.remove('selected')}
+  else if(selections[group].length<3){selections[group].push(value);btn.classList.add('selected')}
+}
+function reveal(){
+  const name=document.getElementById('name').value.trim();
+  const goal=selections.goals[0]||'joy in the everyday';
+  const interests=selections.interests[0]||'the little things that make you smile';
+  const wish=document.getElementById('wish').value.trim();
+  const personal=document.getElementById('kind').value.trim();
+  document.getElementById('hello').textContent='Dear '+name+',';
+  let paragraphs=[
+    `First, I hope you know how glad I am that you exist. Out of all the people in this big, busy world, you are one of the people I wanted to send a little kindness to as the year begins. And that means something.`,
+    `For 2027, I hope life gives you more ${goal.toLowerCase()}, and plenty of time for ${interests.toLowerCase()}. I hope the ordinary days feel lighter, the hard days feel less lonely, and the good days give you stories you'll remember for years.`,
+    wish ? `I hope this wish of yours comes closer than you imagine: “${escapeHtml(wish)}”. May you find the courage, the right people, and a few lovely surprises along the way.` : `May the things you've quietly been wishing for find their way to you, one step at a time.`,
+    personal ? `And about what you shared: “${escapeHtml(personal)}”. I hope you find more people and places where you can feel understood, accepted, and completely yourself.` : `Please don't forget to be gentle with yourself. You don't have to have everything figured out to be doing just fine.`,
+    `Thank you for being part of my world. I hope this year brings you unexpected laughter, meaningful moments, beautiful beginnings, and reasons to feel proud of how far you've come.`
+  ];
+  document.getElementById('letter').innerHTML=paragraphs.map(p=>'<p>'+p+'</p>').join('');
+  show('result');
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function restart(){selections.goals=[];selections.interests=[];document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));document.getElementById('name').value='';document.getElementById('wish').value='';document.getElementById('kind').value='';show('step1')}
+</script>
+</body>
+</html>
